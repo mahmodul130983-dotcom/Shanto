@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sumaiya 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#fff7f7;
+}
+
+/* PAGE */
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.page.active{
+display:flex;
+}
+
+/* HEART */
+.heart{
+position:absolute;
+font-size:20px;
+animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1;}
+100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* LOCK */
+.password{
+padding:12px;
+border-radius:10px;
+border:none;
+text-align:center;
+margin:10px;
+}
+
+.unlock{
+padding:10px 20px;
+border:none;
+background:#ff4d88;
+color:#fff;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* NO BUTTON */
+.no{
+position:absolute;
+transition:.2s;
+}
+
+/* SLIDES */
+#slide1{background:#ffe6f0;}
+#slide2{background:#ffd6e8;}
+#slide3{background:#ffc2d1;}
+#slide4{background:#cdb4db;}
+#slide5{background:#ffafcc;}
+#slide6{background:#ff4d6d;color:#fff;}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div class="page active" id="lock">
+<h1>💖 Sumaiya 💖</h1>
+<p>Enter Password</p>
+
+<input id="password" class="password" type="password">
+<button class="unlock" onclick="unlock()">Unlock</button>
+</div>
+
+<!-- SLIDE 1 -->
+<div class="page" id="slide1">
+<h1>💖 Will You Be Mine? 💖</h1>
+
+<button onclick="goSlide2()">YES ❤️</button>
+<button id="noBtn" class="no">NO 😏</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="page" id="slide2">
+<h1>🎁 Gifts 🎁</h1>
+
+<button onclick="goSlide3()">Next</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="page" id="slide3">
+<h1>📸 Memories 📸</h1>
+
+<button onclick="goSlide4()">Next</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="page" id="slide4">
+<h1>🌟 Motivation 🌟</h1>
+<button onclick="goSlide5()">Next</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="page" id="slide5">
+<h1>😆 Smile 😆</h1>
+<button onclick="goSlide6()">Next</button>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="page" id="slide6">
+<h1>❤️ I LOVE YOU ❤️</h1>
+<button onclick="confetti()">Finish 🎉</button>
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* UNLOCK */
+function unlock(){
+let pass=document.getElementById("password").value;
+
+if(pass==="Sumu💕u"){
+show("slide1");
+}
+else{
+alert("Wrong Password 💔");
+}
+}
+
+/* SLIDES */
+function goSlide2(){show("slide2");}
+function goSlide3(){show("slide3");}
+function goSlide4(){show("slide4");}
+function goSlide5(){show("slide5");}
+function goSlide6(){show("slide6");}
+
+/* NO BUTTON MOVE */
+let noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.left=Math.random()*200+"px";
+noBtn.style.top=Math.random()*200+"px";
+});
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},400);
+
+/* CONFETTI */
+function confetti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.innerHTML="🎉";
+c.style.position="absolute";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10vh";
+c.style.fontSize="20px";
+c.style.animation="fall 3s linear";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+</script>
+
+</body>
+</html>
